@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">MockLocation</string>
+    <string name="save_location">Save Location</string>
+    <string name="real_gps">Real GPS</string>
+    <string name="mock_location">Mock Location</string>
+</resources>
