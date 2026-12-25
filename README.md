@@ -2,6 +2,10 @@
 
 An Android app for setting your phone's location, for testing apps that use GPS. No ads, no accounts, no API keys.
 
+## Download
+
+**[Download the APK](https://github.com/Sqube-Groups/MyMockLocation/raw/main/apk/MockLocation-1.0.apk)** (version 1.0, 25 MB, Android 8.0 or later)
+
 ## Screenshots
 
 | Search | Draw a route | Choose a stop time | Stops | Schedule |
