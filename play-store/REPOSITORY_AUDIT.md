@@ -12,11 +12,11 @@
 | Release signing | debug key | own key, 4096-bit RSA |
 | Shrinking (R8) | on | on |
 
-- **Features:** One place, travel with stops, drawn routes, joystick, schedules, saved places, history, three maps
+- **Features:** One place, travel with stops, drawn routes, joystick, schedules, saved places, history, two maps
 - **Background work:** MockService (foreground, location and special use)
 - **Storage:** App-private settings: saved places, recent searches, schedules, last mocked place, map view
 - **Sign-in, server of our own, ads, analytics:** none
-- **Libraries:** AndroidX, Material Components 1.12, MapLibre 11.13.5 (native code), Google location 21.3, Google Billing 9.2.1
+- **Libraries:** AndroidX, Material Components 1.12, MapLibre 11.13.5 (native code), Google location 21.3
 
 ## Permissions
 
@@ -30,25 +30,23 @@
 | SCHEDULE_EXACT_ALARM | start schedules on time; the user turns it on |
 | RECEIVE_BOOT_COMPLETED | keep schedules after a restart |
 | WAKE_LOCK | keep moving with the screen off |
-| BILLING | optional support page |
 
 ## Online services
 
 | Service | For | What it receives |
 |---|---|---|
 | OpenFreeMap | map tiles | map area, IP address |
-| Esri World Imagery | satellite map, if chosen | map area, IP address |
 | Photon (komoot) | search | typed words, map position rounded to 2 decimals (about 1 km) |
 | routing.openstreetmap.de (FOSSGIS) | roads | start and end of the route |
 | Android geocoder | addresses | map point or typed address |
 | Google Play services | phone location | under the phone's own settings |
-| Google Play Billing | optional support page | payment, handled by Google |
 
 ## Problems found and fixed
 
 | Problem | Severity | Fix |
 |---|---|---|
 | Release was signed with the shared debug key | High | New upload key, kept outside the project |
+| Satellite map used Esri tiles without an Esri account | High | Removed. The map now comes only from OpenFreeMap, whose terms allow use in apps. |
 | USE_EXACT_ALARM is only allowed for alarm and calendar apps | High | Replaced by SCHEDULE_EXACT_ALARM, which the user turns on |
 | Asked directly to skip battery saving, which Google Play restricts | Medium | Permission removed; the app opens its own settings page instead |
 | Targeted Android 15 | High | Targets Android 16 (API 36) |

@@ -29,7 +29,6 @@
     <string name="layers">Map type</string>
     <string name="map_standard">Detailed</string>
     <string name="map_dark">Dark</string>
-    <string name="map_satellite">Satellite</string>
     <string name="joystick">Joystick</string>
     <string name="trip_from">Start from here</string>
     <string name="trip_to">Go to this point</string>

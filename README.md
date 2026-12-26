@@ -1,6 +1,6 @@
 # Mock Location
 
-An Android app for setting your phone's location, for testing apps that use GPS. No ads, no accounts, no API keys. Optional support payments go through Google Play. They unlock nothing except a small badge.
+An Android app for setting your phone's location, for testing apps that use GPS. No ads, no accounts, no API keys.
 
 ## Download
 
@@ -19,7 +19,7 @@ An Android app for setting your phone's location, for testing apps that use GPS.
 - **Joystick:** walk or drive by hand.
 - **Schedule:** be at a place or start a trip at a chosen time, once or on repeating days, with the app closed.
 - **Saved places and history:** name, edit and delete them.
-- **Maps:** detailed, satellite and dark.
+- **Maps:** detailed and dark.
 
 The location goes to Android's GPS, network and fused providers and to Google Play services. Android marks it as a mock location, so some apps can detect and refuse it.
 
@@ -62,7 +62,8 @@ All in `app/src/main/java/com/sqube/mocklocation/`:
 | `Schedule`, `ScheduleReceiver`, `ScheduleSheet` | Scheduling, alarms, and its screens |
 | `Search`, `Place`, `Http` | Place search, Maps links, stored places |
 | `JoystickView`, `DrawView` | Touch controls |
-| `About`, `Support` | Privacy, licences, and optional support payment |
+| `About` | Privacy and licences |
+| `src/pay`, `src/free` | Optional support payment through Google Play. Off in this version, see `play-store/SUPPORT_PAYMENTS.md` |
 
 `MainActivity`, `Journal`, `activity_main.xml` and the `AndroidManifest.xml` in the top folder are an early prototype and are not part of the build.
 
@@ -71,7 +72,6 @@ All in `app/src/main/java/com/sqube/mocklocation/`:
 Free public services, each with its own usage terms. Check them before publishing the app.
 
 - Map: [OpenFreeMap](https://openfreemap.org), data © OpenStreetMap contributors
-- Satellite: Esri World Imagery
 - Search: [Photon](https://photon.komoot.io) and Android's geocoder
 - Routes: [routing.openstreetmap.de](https://routing.openstreetmap.de)
 

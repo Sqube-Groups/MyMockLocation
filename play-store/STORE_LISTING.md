@@ -8,12 +8,12 @@
 
     Set a test location, follow a route or use a joystick. No ads, no account.
 
-**Full description** (1324 of 4000)
+**Full description** (1299 of 4000)
 
 ```
 Test how apps behave in another place, without going there.
 
-Mock Location sets the location that Android gives to apps on your phone. It is made for app developers and testers, and for anyone who wants to check how an app works in another area.
+Mock Location sets the location that Android gives to apps on your phone. It is made for app developers and testers, and for anyone who wants to check how an app works in another area. You can also use it for privacy, when you don't want to share your exact location with an app.
 
 WHAT YOU CAN DO
 • One place: search, paste coordinates or a Google Maps link, or move the map under the pin.
@@ -21,7 +21,7 @@ WHAT YOU CAN DO
 • Joystick: walk or drive by hand.
 • Schedule: be at a place, or start a trip, at a time you choose.
 • Saved places and history you can name, edit and delete.
-• Detailed, satellite and dark maps.
+• Detailed and dark maps.
 
 HOW TO SET IT UP
 Android only allows this after you turn on Developer options and choose Mock Location under "Select mock location app". The app shows you the way.
@@ -32,7 +32,7 @@ GOOD TO KNOW
 • Search, maps and roads need internet.
 
 FREE AND PRIVATE
-No ads, no account, no tracking. Every feature is free. If you like the app, you can make an optional one-time payment to support Sqube. It only adds a small badge.
+No ads, no account, no tracking. Every feature is free.
 ```
 
 | Field | Value |
@@ -46,7 +46,7 @@ No ads, no account, no tracking. Every feature is free. If you like the app, you
 | Privacy policy | https://sqube.in/privacy/mock-location/ |
 | Countries | start with India; the map works everywhere |
 | Language of the listing | English (India) |
-| Price | Free, with in-app purchases |
+| Price | Free |
 | External marketing | your choice |
 
 hello@sqube.in is on the Sqube website, but the domain had no mail server on 26 December 2026. Set up mail and send a test message first, or use another address.

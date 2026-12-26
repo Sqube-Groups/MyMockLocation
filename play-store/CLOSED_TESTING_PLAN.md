@@ -25,7 +25,6 @@ Invite 15 to 20 people, so that you still have 12 if some leave. Use real people
 6. Tap Stop and check that your real location comes back
 7. Turn off internet and use a saved place
 8. Restart the phone with a daily schedule on
-9. Open the support page. Licence testers can try a payment; it costs nothing.
 
 ## Feedback form
 

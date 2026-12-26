@@ -108,14 +108,6 @@ import java.util.concurrent.Executors;
 public class MapActivity extends AppCompatActivity {
     private static final String STYLE_LIGHT = "https://tiles.openfreemap.org/styles/liberty";
     private static final String STYLE_DARK = "https://tiles.openfreemap.org/styles/dark";
-    private static final String ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
-    private static final String STYLE_SATELLITE = "{\"version\":8,\"sources\":{"
-            + raster("sat", "World_Imagery", "Imagery © Esri, Maxar, Earthstar Geographics") + ","
-            + raster("roads", "Reference/World_Transportation", "© Esri") + ","
-            + raster("names", "Reference/World_Boundaries_and_Places", "© Esri")
-            + "},\"layers\":[{\"id\":\"sat\",\"type\":\"raster\",\"source\":\"sat\"},"
-            + "{\"id\":\"roads\",\"type\":\"raster\",\"source\":\"roads\",\"minzoom\":12,\"paint\":{\"raster-opacity\":0.75}},"
-            + "{\"id\":\"names\",\"type\":\"raster\",\"source\":\"names\"}]}";
     private static final int[][] SPEEDS = {{R.string.walk, 5}, {R.string.run, 10}, {R.string.cycle, 20},
             {R.string.drive, 40}, {R.string.highway, 80}};
 
@@ -396,20 +388,13 @@ public class MapActivity extends AppCompatActivity {
         else if (firstRun) locate(false);
     }
 
-    private static String raster(String id, String service, String credit) {
-        return "\"" + id + "\":{\"type\":\"raster\",\"tileSize\":256,\"maxzoom\":19,\"attribution\":\"" + credit
-                + "\",\"tiles\":[\"" + ESRI + service + "/MapServer/tile/{z}/{y}/{x}\"]}";
-    }
-
     private void applyStyle() {
         String type = Place.prefs(this).getString("map", "standard");
-        Style.Builder b = new Style.Builder();
-        if (type.equals("satellite")) b.fromJson(STYLE_SATELLITE);
-        else b.fromUri(type.equals("dark") ? STYLE_DARK : STYLE_LIGHT);
+        Style.Builder b = new Style.Builder().fromUri(type.equals("dark") ? STYLE_DARK : STYLE_LIGHT);
         activeSource = routeSource = stopSource = meSource = null;
         // Status icons sit on the map, so they follow the map's brightness, not the app theme.
         WindowCompat.getInsetsController(getWindow(), mapView)
-                .setAppearanceLightStatusBars(type.equals("standard"));
+                .setAppearanceLightStatusBars(!type.equals("dark"));
         map.setStyle(b, style -> {
             if (type.equals("dark")) brighten(style);
             int accent = getColor(R.color.launcher_bg);
@@ -445,8 +430,8 @@ public class MapActivity extends AppCompatActivity {
 
     private void showLayers(View anchor) {
         PopupMenu menu = new PopupMenu(this, anchor);
-        String[] keys = {"standard", "satellite", "dark"};
-        int[] names = {R.string.map_standard, R.string.map_satellite, R.string.map_dark};
+        String[] keys = {"standard", "dark"};
+        int[] names = {R.string.map_standard, R.string.map_dark};
         String now = Place.prefs(this).getString("map", "standard");
         for (int i = 0; i < keys.length; i++) {
             menu.getMenu().add(1, i, i, names[i]).setCheckable(true).setChecked(keys[i].equals(now));
