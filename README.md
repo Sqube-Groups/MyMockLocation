@@ -27,7 +27,7 @@ The location goes to Android's GPS, network and fused providers and to Google Pl
 
 Android 8.0 or later (64-bit or 32-bit ARM).
 
-1. Download the APK from [Releases](../../releases) and install it.
+1. Download the APK from [Sqube apps](https://github.com/Sqube-Groups/apps) and install it.
 2. Turn on Developer options: in **Settings > About phone**, tap **Build number** seven times.
 3. In **Developer options > Select mock location app**, choose **Mock Location**.
 4. Open the app, and allow location and background use when asked.
