@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import android.content.Context;
 import android.content.SharedPreferences;

@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import android.annotation.SuppressLint;
 import android.content.Context;

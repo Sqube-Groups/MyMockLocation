@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -21,8 +21,8 @@ import java.util.List;
 
 /** "Put me at this place from this time to that time." Times are minutes after midnight, local time. */
 final class Schedule {
-    static final String START = "com.mocklocation.SCHEDULE_START";
-    static final String END = "com.mocklocation.SCHEDULE_END";
+    static final String START = "com.sqube.mocklocation.SCHEDULE_START";
+    static final String END = "com.sqube.mocklocation.SCHEDULE_END";
 
     int id;
     String name = "";

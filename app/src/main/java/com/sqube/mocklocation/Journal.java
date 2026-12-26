@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -9,7 +9,7 @@ import android.net.Uri;
 
 public class Journal extends ContentProvider {
 
-    public static final String AUTHORITY = "com.mocklocation.journal";
+    public static final String AUTHORITY = "com.sqube.mocklocation.journal";
     public static final Uri CONTENT_URI = Uri.parse("content://" + AUTHORITY);
 
     private static final int SAVE = 1;

@@ -1,8 +1,9 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import android.Manifest;
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
+import android.app.AlarmManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -33,6 +34,7 @@ import android.view.animation.LinearInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.GridLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
@@ -120,6 +122,7 @@ public class MapActivity extends AppCompatActivity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService geo = Executors.newFixedThreadPool(2);
     private Geocoder geocoder;
+    private Support earlier;
 
     private MapView mapView;
     private MapLibreMap map;
@@ -194,6 +197,7 @@ public class MapActivity extends AppCompatActivity {
     private long cameraFreeAt;
     private int addressRequest, searchRequest;
     private boolean pinLifted;
+    private boolean held; // only the panel moved the map, so the chosen point must not change
     private Runnable afterPermission;
     private ActivityResultLauncher<String[]> permission;
 
@@ -231,6 +235,7 @@ public class MapActivity extends AppCompatActivity {
         mapView.onCreate(state);
         mapView.getMapAsync(m -> onMapReady(m, firstRun));
         if (state == null) handleShare(getIntent());
+        finishPayment();
     }
 
     private void bindViews() {
@@ -299,12 +304,14 @@ public class MapActivity extends AppCompatActivity {
 
         clear.setOnClickListener(v -> search.setText(""));
         findViewById(R.id.places).setOnClickListener(v -> showSaved());
+        findViewById(R.id.about).setOnClickListener(v -> About.show(this));
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
             @Override public void afterTextChanged(Editable s) {
                 clear.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
                 findViewById(R.id.places).setVisibility(s.length() > 0 ? View.GONE : View.VISIBLE);
+                findViewById(R.id.about).setVisibility(s.length() > 0 ? View.GONE : View.VISIBLE);
                 searchRequest++;
                 handler.removeCallbacks(doSearch);
                 if (s.toString().trim().length() < 2) showRecent();
@@ -342,6 +349,7 @@ public class MapActivity extends AppCompatActivity {
         m.addOnCameraMoveStartedListener(reason -> {
             handler.removeCallbacks(lookup);
             if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) {
+                held = false;
                 if (search.hasFocus()) closeSearch();
                 known = null;
                 follow = false;
@@ -374,6 +382,7 @@ public class MapActivity extends AppCompatActivity {
         m.addOnMapClickListener(point -> {
             if (search.hasFocus()) closeSearch();
             else {
+                held = false;
                 known = null;
                 follow = false;
                 overview = false;
@@ -490,6 +499,10 @@ public class MapActivity extends AppCompatActivity {
         if (overview) return;
         LatLng t = map.getProjection().fromScreenLocation(
                 new PointF(mapView.getWidth() / 2f, (padTop + mapView.getHeight() - padBottom) / 2f));
+        if (held && known == null) { // the panel changed height: the chosen point stays, without pixel rounding
+            PointF p = map.getProjection().toScreenLocation(new LatLng(lat, lng)), q = map.getProjection().toScreenLocation(t);
+            if (Math.hypot(p.x - q.x, p.y - q.y) < 3) return;
+        }
         lat = t.getLatitude();
         lng = t.getLongitude();
         if (known != null && known.isAt(lat, lng)) { // no rounding from screen pixels
@@ -513,6 +526,8 @@ public class MapActivity extends AppCompatActivity {
         int bot = h - (bottom.getTop() + findViewById(R.id.panel).getTop());
         padTop = top;
         padBottom = bot;
+        // Two columns when four buttons in a row would slide under the search bar.
+        arrangeTools(h - bot - top < dp(4 * 62 + 20) ? 2 : 1);
         float y = (top - bot) / 2f;
         pinShadow.setTranslationY(y);
         pin.setTag(y - pin.getHeight() / 2f + dp(2));
@@ -521,11 +536,27 @@ public class MapActivity extends AppCompatActivity {
         pinLifted = false;
         if (map == null) return;
         if (drawing()) readCamera(); // the map must hold still between strokes
-        else if (!overview) map.moveCamera(under(lat, lng, zoom));
+        else if (!overview) {
+            held = true;
+            map.moveCamera(under(lat, lng, zoom));
+        }
         // OpenStreetMap attribution must stay visible.
         map.getUiSettings().setAttributionMargins(dp(12), 0, 0, bot + dp(8));
         map.getUiSettings().setCompassMargins(0, top + dp(12), dp(16), 0);
         if (overview) showRoute();
+    }
+
+    private void arrangeTools(int columns) {
+        GridLayout tools = findViewById(R.id.tools);
+        if (tools.getColumnCount() == columns) return;
+        if (columns > 1) tools.setColumnCount(columns); // the grid must be wide enough before and after the move
+        for (int i = 0; i < tools.getChildCount(); i++) {
+            GridLayout.LayoutParams lp = (GridLayout.LayoutParams) tools.getChildAt(i).getLayoutParams();
+            lp.rowSpec = GridLayout.spec(i / columns);
+            lp.columnSpec = GridLayout.spec(i % columns);
+            tools.getChildAt(i).setLayoutParams(lp);
+        }
+        tools.setColumnCount(columns);
     }
 
     private void liftPin(boolean up) {
@@ -1359,7 +1390,10 @@ public class MapActivity extends AppCompatActivity {
             shownLat = la + (a.lat - la) * f;
             shownLng = ln + (a.lng - ln) * f;
             drawActive();
-            if (follow && SystemClock.uptimeMillis() > cameraFreeAt) map.moveCamera(under(shownLat, shownLng, map.getCameraPosition().zoom));
+            if (follow && SystemClock.uptimeMillis() > cameraFreeAt) {
+                held = false;
+                map.moveCamera(under(shownLat, shownLng, map.getCameraPosition().zoom));
+            }
         });
         glide.start();
         renderTripInfo();
@@ -1373,19 +1407,22 @@ public class MapActivity extends AppCompatActivity {
         return !getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName());
     }
 
-    @SuppressLint("BatteryLife") // continuous location is this app's core function
     private void onSetupAction() {
         if (!MockService.isAllowed(this)) {
             openDeveloperOptions();
             return;
         }
         Place.prefs(this).edit().putBoolean("battery_asked", true).apply();
-        try {
-            startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                    Uri.parse("package:" + getPackageName())));
-        } catch (ActivityNotFoundException e) {
-            startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
-        }
+        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+    }
+
+    /** Android asks people to turn this on themselves. Without it, a schedule can start late or not at all. */
+    void askExactTime() {
+        if (Build.VERSION.SDK_INT < 31 || getSystemService(AlarmManager.class).canScheduleExactAlarms()) return;
+        new MaterialAlertDialogBuilder(this).setTitle(R.string.exact_title).setMessage(R.string.exact_body)
+                .setPositiveButton(R.string.setup_open, (d, w) -> startActivity(new Intent(
+                        Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getPackageName()))))
+                .setNegativeButton(R.string.not_now, null).show();
     }
 
     private void openDeveloperOptions() {
@@ -1440,7 +1477,7 @@ public class MapActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.setup_title)).setText(battery ? R.string.battery_title : R.string.setup_title);
         ((TextView) findViewById(R.id.setup_body)).setText(battery ? R.string.battery_body
                 : dev ? R.string.setup_body : R.string.setup_no_dev);
-        ((TextView) findViewById(R.id.setup_open)).setText(battery ? R.string.allow : R.string.setup_open);
+        ((TextView) findViewById(R.id.setup_open)).setText(R.string.setup_open);
 
         activeRow.setVisibility(a != null ? View.VISIBLE : View.GONE);
         if (a != null) activeText.setText(t == null ? getString(R.string.active_at, a.name)
@@ -1714,7 +1751,18 @@ public class MapActivity extends AppCompatActivity {
         mapView.onLowMemory();
     }
 
+    /** A payment that finished after the app was closed. */
+    private void finishPayment() {
+        earlier = Support.finishEarlier(this, new Support.Listener() {
+            @Override public void onChanged() {}
+            @Override public void onEvent(Support.Event e) {
+                if (e == Support.Event.THANKS) message(R.string.support_thanks);
+            }
+        });
+    }
+
     @Override protected void onDestroy() {
+        if (earlier != null) earlier.close();
         handler.removeCallbacksAndMessages(null);
         geo.shutdownNow();
         mapView.onDestroy();

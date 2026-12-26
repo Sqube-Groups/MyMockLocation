@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import org.json.JSONException;
 import org.json.JSONObject;

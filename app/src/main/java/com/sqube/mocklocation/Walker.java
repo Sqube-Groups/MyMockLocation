@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 /** Progress along a trip: moves at a speed, waits at stops, and optionally turns back at the ends. */
 final class Walker {

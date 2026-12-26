@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import android.Manifest;
 import android.content.Context;
@@ -77,7 +77,7 @@ public class MainActivity extends AppCompatActivity {
         // Save to content provider (this creates the history entry that makes app appear in Dev options)
         try {
             getContentResolver().insert(
-                Uri.parse("content://com.mocklocation.journal"),
+                Uri.parse("content://com.sqube.mocklocation.journal"),
                 new android.content.ContentValues() {{
                     put("latitude", lat);
                     put("longitude", lng);

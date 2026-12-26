@@ -26,7 +26,7 @@
         android:importantForAccessibility="no"
         android:src="@drawable/pin" />
 
-    <com.mocklocation.DrawView
+    <com.sqube.mocklocation.DrawView
         android:id="@+id/draw"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -50,7 +50,7 @@
             android:clipToPadding="false"
             android:layout_marginBottom="12dp">
 
-            <com.mocklocation.JoystickView
+            <com.sqube.mocklocation.JoystickView
                 android:id="@+id/joystick"
                 android:layout_width="132dp"
                 android:layout_height="132dp"
@@ -58,17 +58,19 @@
                 android:contentDescription="@string/joystick"
                 android:visibility="gone" />
 
-            <LinearLayout
+            <GridLayout
+                android:id="@+id/tools"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|end"
                 android:clipChildren="false"
-                android:orientation="vertical">
+                android:columnCount="1">
 
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
                     android:id="@+id/layers"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:contentDescription="@string/layers"
                     android:src="@drawable/ic_layers"
@@ -80,6 +82,7 @@
                     android:id="@+id/schedule"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:contentDescription="@string/schedule"
                     android:src="@drawable/ic_schedule"
@@ -91,6 +94,7 @@
                     android:id="@+id/joystick_toggle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:contentDescription="@string/joystick"
                     android:src="@drawable/ic_joystick"
@@ -102,6 +106,7 @@
                     android:id="@+id/locate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:contentDescription="@string/my_location"
                     android:src="@drawable/ic_locate"
@@ -109,7 +114,7 @@
                     app:elevation="4dp"
                     app:fabCustomSize="52dp"
                     app:tint="@color/text" />
-            </LinearLayout>
+            </GridLayout>
         </FrameLayout>
 
         <com.google.android.material.card.MaterialCardView
@@ -518,10 +523,18 @@
                     android:id="@+id/places"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:layout_marginEnd="4dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/saved_places"
                     android:src="@drawable/ic_places" />
+
+                <ImageButton
+                    android:id="@+id/about"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/about"
+                    android:src="@drawable/ic_about" />
 
                 <ImageButton
                     android:id="@+id/clear"

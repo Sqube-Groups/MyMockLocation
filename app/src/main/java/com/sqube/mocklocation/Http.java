@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

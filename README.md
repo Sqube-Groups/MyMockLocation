@@ -1,6 +1,6 @@
 # Mock Location
 
-An Android app for setting your phone's location, for testing apps that use GPS. No ads, no accounts, no API keys.
+An Android app for setting your phone's location, for testing apps that use GPS. No ads, no accounts, no API keys. Optional support payments go through Google Play. They unlock nothing except a small badge.
 
 ## Download
 
@@ -34,7 +34,7 @@ Android 8.0 or later (64-bit or 32-bit ARM).
 
 ## Build
 
-Needs JDK 17 and the Android SDK (platform 35, build tools 35.0.0).
+Needs JDK 17 and the Android SDK (platform 36, build tools 36.0.0).
 
 ```sh
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties
@@ -44,11 +44,15 @@ echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 
 If Gradle cannot find JDK 17, set `org.gradle.java.installations.paths` in `~/.gradle/gradle.properties`.
 
-Release builds are signed with the local debug key. An APK built on another computer won't install over this one until the old one is removed. Set up a proper signing key before distributing the app.
+`python3 release.py` runs the tests and checks, then writes the signed bundle for Google Play and an APK to `play-store/artifacts`. It never uploads anything.
+
+The signing key and its password stay outside the project, in `~/.android/mock-location-signing`. Back them up and never share them: updates need the same key.
+
+From version 1.1 the app has a new ID and signing key, so it installs next to version 1.0. Saved places do not move over.
 
 ## Code
 
-All in `app/src/main/java/com/mocklocation/`:
+All in `app/src/main/java/com/sqube/mocklocation/`:
 
 | File | Purpose |
 |---|---|
@@ -58,6 +62,7 @@ All in `app/src/main/java/com/mocklocation/`:
 | `Schedule`, `ScheduleReceiver`, `ScheduleSheet` | Scheduling, alarms, and its screens |
 | `Search`, `Place`, `Http` | Place search, Maps links, stored places |
 | `JoystickView`, `DrawView` | Touch controls |
+| `About`, `Support` | Privacy, licences, and optional support payment |
 
 `MainActivity`, `Journal`, `activity_main.xml` and the `AndroidManifest.xml` in the top folder are an early prototype and are not part of the build.
 

@@ -4,3 +4,9 @@ local.properties
 *.apk
 
 !/apk/*.apk
+*.aab
+*.p12
+*.jks
+*.keystore
+/play-store/artifacts/*
+!/play-store/artifacts/checksums.sha256

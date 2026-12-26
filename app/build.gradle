@@ -2,29 +2,51 @@ plugins {
     id 'com.android.application'
 }
 
+// Signing files stay outside the project: mock-location.p12, password and play-key.txt. See play-store/SIGNING_GUIDE.md.
+def keys = new File(System.getenv('MOCK_LOCATION_KEYS') ?: "${System.getProperty('user.home')}/.android/mock-location-signing")
+def read = { String name -> providers.fileContents(layout.projectDirectory.file(new File(keys, name).path)).asText.map { it.trim() } }
+
 android {
-    namespace 'com.mocklocation'
-    compileSdk 35
+    namespace 'com.sqube.mocklocation'
+    compileSdk 36
 
     defaultConfig {
-        applicationId 'com.mocklocation'
+        applicationId 'com.sqube.mocklocation'
         minSdk 26
-        targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        targetSdk 36
+        versionCode 2
+        versionName '1.1'
+        buildConfigField 'String', 'PLAY_KEY', "\"${read('play-key.txt').getOrElse('')}\""
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
     }
 
-    buildTypes {
+    signingConfigs {
         release {
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
-            // Debug key so the fast build installs directly. Use a real key before distributing.
-            signingConfig signingConfigs.debug
+            if (read('password').present) {
+                storeFile new File(keys, 'mock-location.p12')
+                storePassword read('password').get()
+                keyAlias 'mock-location'
+                keyPassword read('password').get()
+            }
         }
     }
 
+    buildTypes {
+        debug {
+            applicationIdSuffix '.dev' // sits next to the real app
+            ndk { abiFilters 'x86_64' } // emulator
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            ndk { debugSymbolLevel 'SYMBOL_TABLE' }
+            signingConfig read('password').present ? signingConfigs.release : null
+        }
+    }
+
+    buildFeatures { buildConfig true }
+    testOptions.unitTests.returnDefaultValues = true
     testOptions.unitTests.all { systemProperty 'live', System.getProperty('live', 'false') }
 
     compileOptions {
@@ -39,7 +61,7 @@ java {
 
 // First prototype, replaced by MapActivity + MockService. Kept on disk, not compiled.
 tasks.withType(JavaCompile).configureEach {
-    exclude 'com/mocklocation/MainActivity.java', 'com/mocklocation/Journal.java'
+    exclude 'com/sqube/mocklocation/MainActivity.java', 'com/sqube/mocklocation/Journal.java'
 }
 
 dependencies {
@@ -48,6 +70,7 @@ dependencies {
     implementation 'androidx.recyclerview:recyclerview:1.3.2'
     implementation 'org.maplibre.gl:android-sdk:11.13.5'
     implementation 'com.google.android.gms:play-services-location:21.3.0'
+    implementation 'com.android.billingclient:billing:9.2.1'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'
 }

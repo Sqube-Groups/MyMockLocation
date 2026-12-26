@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import android.app.AppOpsManager;
 import android.app.Notification;
@@ -39,8 +39,8 @@ import java.util.List;
  */
 public class MockService extends Service {
     private static final String TAG = "MockService";
-    private static final String STOP = "com.mocklocation.STOP";
-    private static final String PAUSE = "com.mocklocation.PAUSE";
+    private static final String STOP = "com.sqube.mocklocation.STOP";
+    private static final String PAUSE = "com.sqube.mocklocation.PAUSE";
     private static final String CHANNEL = "active";
 
     interface Listener {

@@ -1,4 +1,4 @@
-package com.mocklocation;
+package com.sqube.mocklocation;
 
 import android.text.format.DateFormat;
 import android.view.View;
@@ -87,6 +87,7 @@ final class ScheduleSheet {
         }
         Schedule.save(activity, s);
         fill();
+        if (s.on) activity.askExactTime();
     }
 
     private String describe(Schedule s) {
