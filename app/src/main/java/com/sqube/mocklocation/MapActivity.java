@@ -735,7 +735,7 @@ public class MapActivity extends AppCompatActivity {
             });
         }
         if (recent.isEmpty()) return;
-        MaterialButton all = new MaterialButton(this, null, com.google.android.material.R.attr.borderlessButtonStyle);
+        MaterialButton all = new MaterialButton(this, null, androidx.appcompat.R.attr.borderlessButtonStyle);
         all.setText(R.string.history_clear);
         all.setOnClickListener(v -> new MaterialAlertDialogBuilder(this).setTitle(R.string.history_clear_ask)
                 .setPositiveButton(R.string.history_clear, (d, w) -> {
