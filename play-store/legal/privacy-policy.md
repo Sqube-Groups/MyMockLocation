@@ -1,6 +1,6 @@
 # Mock Location: privacy policy
 
-Updated 26 December 2026
+Updated 1 January 2027
 
 ## In short
 
@@ -20,12 +20,12 @@ If Android backup is on, your phone may keep a copy in your own Google account. 
 
 ## What leaves your phone
 
-To do what you ask, the app contacts the services below. Each one receives what is listed and your internet address (IP address), as with any website. All connections are encrypted. None of this is sent to Sqube.
+To do what you ask, the app contacts the services below. Each one receives what is listed and your internet address (IP address), as with any website. App-managed connections use HTTPS. None of this is sent to Sqube.
 
 - Map: OpenFreeMap receives the area of the map you look at (openfreemap.org).
 - Search: Photon by komoot receives the words you search for and the map's rough position, to about 1 km (photon.komoot.io).
 - Roads: the routing server run by FOSSGIS receives the start and end of the route (routing.openstreetmap.de). This can be your real position if a trip starts from where you are.
-- Addresses: Android's own address service, usually Google, receives the point on the map or the address you type.
+- Addresses: Coordinates for address lookup go over HTTPS to Photon, operated by Komoot (photon.komoot.io). The service sees the IP address and may keep server logs. Address data © OpenStreetMap contributors.
 - Location: Google Play services works out where your phone is, under your phone's own location settings.
 - Google Maps links you paste or share into the app are opened at Google to find the place.
 

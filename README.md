@@ -72,7 +72,7 @@ All in `app/src/main/java/com/sqube/mocklocation/`:
 Free public services, each with its own usage terms. Check them before publishing the app.
 
 - Map: [OpenFreeMap](https://openfreemap.org), data © OpenStreetMap contributors
-- Search: [Photon](https://photon.komoot.io) and Android's geocoder
+- Search: [Photon](https://photon.komoot.io) for search and address lookup
 - Routes: [routing.openstreetmap.de](https://routing.openstreetmap.de)
 
 ## Contributors
