@@ -11,8 +11,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.PointF;
-import android.location.Address;
-import android.location.Geocoder;
 import android.location.Location;
 import android.location.LocationManager;
 import android.net.Uri;
@@ -113,7 +111,6 @@ public class MapActivity extends AppCompatActivity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService geo = Executors.newFixedThreadPool(2);
-    private Geocoder geocoder;
     private Support earlier;
 
     private MapView mapView;
@@ -201,7 +198,6 @@ public class MapActivity extends AppCompatActivity {
         super.onCreate(state);
         MapLibre.getInstance(this);
         setContentView(R.layout.activity_map);
-        geocoder = new Geocoder(this, Locale.getDefault());
         permission = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), r -> {
             Runnable next = afterPermission;
             afterPermission = null;
@@ -671,17 +667,16 @@ public class MapActivity extends AppCompatActivity {
 
     // ---- Names and search ------------------------------------------------------------------
 
-    @SuppressWarnings("deprecation") // the async variant needs API 33
     private void lookupAddress() {
         int request = ++addressRequest;
         double la = lat, ln = lng;
         geo.execute(() -> {
             String found = null, full = "";
             try {
-                List<Address> a = geocoder.getFromLocation(la, ln, 1);
-                if (a != null && !a.isEmpty()) {
-                    found = Search.shortName(a.get(0));
-                    if (a.get(0).getMaxAddressLineIndex() >= 0) full = a.get(0).getAddressLine(0);
+                String label = Photon.reverse(la, ln);
+                if (label != null) {
+                    found = label.split(", ", 2)[0];
+                    full = label;
                 }
             } catch (IOException | IllegalArgumentException e) {
                 // Offline or no geocoder: coordinates alone are fine.
@@ -704,7 +699,7 @@ public class MapActivity extends AppCompatActivity {
             List<Place> found = new ArrayList<>();
             boolean failed = false;
             try {
-                found = Search.run(geocoder, q, la, ln);
+                found = Search.run(q, la, ln);
             } catch (IOException | IllegalArgumentException e) {
                 failed = true;
             }
@@ -1027,8 +1022,7 @@ public class MapActivity extends AppCompatActivity {
         geo.execute(() -> {
             String n = null;
             try {
-                @SuppressWarnings("deprecation") List<Address> a = geocoder.getFromLocation(s.lat, s.lng, 1);
-                if (a != null && !a.isEmpty()) n = Search.shortName(a.get(0));
+                n = Photon.reverse(s.lat, s.lng);
             } catch (IOException | IllegalArgumentException e) {
                 // offline: coordinates will do
             }
